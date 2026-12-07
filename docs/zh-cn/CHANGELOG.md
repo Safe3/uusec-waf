@@ -1,3 +1,18 @@
+## [7.3.0](https://github.com/Safe3/uusec-waf/compare/v7.3.0...v7.2.9) (2026-12-07)
+
+### 功能更新
+
+- 新增修改密码后使会话失效的功能
+
+### 问题修复
+
+- 修复 nginx CVE-2026-132779 漏洞
+- 修复 waf.jsonFilter 函数递归失效的问题
+- 升级 go 版本至1.27.4
+- 升级 openssl 版本至openssl-1.1.1w-uusec
+
+
+
 ## [7.2.9](https://github.com/Safe3/uusec-waf/compare/v7.2.9...v7.2.8) (2026-11-19)
 
 ### 问题修复

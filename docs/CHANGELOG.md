@@ -1,3 +1,18 @@
+## [7.3.0](https://github.com/Safe3/uusec-waf/compare/v7.3.0...v7.2.9) (2026-12-07)
+
+### Feature Updates:
+
+- Added a feature that invalidates sessions after a password change.
+
+### Bug Fixes:
+
+- Fix nginx CVE-2026-132779 vulnerability.
+- Fixed a bug where waf.jsonFilter failed to recurse correctly.
+- Bump Go version to 1.27.4.
+- Bump OpenSSL to openssl-1.1.1w-uusec.
+
+
+
 ## [7.2.9](https://github.com/Safe3/uusec-waf/compare/v7.2.9...v7.2.8) (2026-11-19)
 
 ### Bug Fixes:
