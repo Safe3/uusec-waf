@@ -8,7 +8,6 @@
 
 - 修复 nginx CVE-2026-132779 漏洞
 - 修复 waf.jsonFilter 函数递归失效的问题
-- 升级 go 版本至1.27.4
 - 升级 openssl 版本至openssl-1.1.1w-uusec
 
 

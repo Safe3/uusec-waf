@@ -8,7 +8,6 @@
 
 - Fix nginx CVE-2026-132779 vulnerability.
 - Fixed a bug where waf.jsonFilter failed to recurse correctly.
-- Bump Go version to 1.27.4.
 - Bump OpenSSL to openssl-1.1.1w-uusec.
 
 
