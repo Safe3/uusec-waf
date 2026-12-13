@@ -1,3 +1,60 @@
+## [7.3.0](https://github.com/Safe3/uusec-waf/compare/v7.3.0...v7.2.9) (2026-12-07)
+
+### 功能更新
+
+- 新增修改密码后使会话失效的功能
+
+### 问题修复
+
+- 修复 nginx CVE-2026-132779 漏洞
+- 修复 waf.jsonFilter 函数递归失效的问题
+- 升级 openssl 版本至openssl-1.1.1w-uusec
+
+
+
+## [7.2.9](https://github.com/Safe3/uusec-waf/compare/v7.2.9...v7.2.8) (2026-11-19)
+
+### 问题修复
+
+- 修复 nginx CVE-2026-123634、CVE-2026-123007、CVE-2026-123633、CVE-2026-118899、CVE-2026-125283 和 CVE-2026-123640 漏洞
+
+
+
+## [7.2.8](https://github.com/Safe3/uusec-waf/compare/v7.2.8...v7.2.7) (2026-11-18)
+
+### 功能更新
+
+- 新增升级包签名校验功能
+
+### 问题修复
+
+- 增强证书申请的安全性
+- 升级go版本至1.27.4
+
+
+
+## [7.2.7](https://github.com/Safe3/uusec-waf/compare/v7.2.7...v7.2.6) (2026-11-04)
+
+### 功能更新
+
+- SQL 注入检测增强
+- 新增PHP2Shell漏洞防护规则
+
+### 问题修复
+
+- 修复 nginx CVE-2026-15176、CVE-2026-93479、CVE-2026-97629 和 CVE-2026-97205 漏洞
+- 升级go版本至1.27.3
+
+
+
+## [7.2.6](https://github.com/Safe3/uusec-waf/compare/v7.2.6...v7.2.5) (2026-10-12)
+
+### 功能更新
+
+- SQL 注入检测增强
+
+
+
 ## [7.2.5](https://github.com/Safe3/uusec-waf/compare/v7.2.5...v7.2.4) (2026-08-05)
 
 ### 问题修复

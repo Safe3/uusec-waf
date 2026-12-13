@@ -82,8 +82,8 @@ install_waf() {
         warning "未检测到 Docker 引擎，我们将自动为您安装。过程较慢，请耐心等待 ..."
         case $OS_NAME in
             alinux)
-                wget -O /etc/yum.repos.d/docker-ce.repo http://mirrors.cloud.aliyuncs.com/docker-ce/linux/centos/docker-ce.repo
-                sed -i 's|https://mirrors.aliyun.com|http://mirrors.cloud.aliyuncs.com|g' /etc/yum.repos.d/docker-ce.repo
+                wget -O /etc/yum.repos.d/docker-ce.repo https://mirrors.cloud.aliyuncs.com/docker-ce/linux/centos/docker-ce.repo
+                sed -i 's|https://mirrors.aliyun.com|https://mirrors.cloud.aliyuncs.com|g' /etc/yum.repos.d/docker-ce.repo
                 local v3=$(normalize_version "3")
                 if [ "$NEW_OS_VERSION" -ge "$v3" ]; then
                     dnf -y install dnf-plugin-releasever-adapter --repo alinux3-plus

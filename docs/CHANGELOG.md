@@ -1,9 +1,66 @@
+## [7.3.0](https://github.com/Safe3/uusec-waf/compare/v7.3.0...v7.2.9) (2026-12-07)
+
+### Feature Updates:
+
+- Added a feature that invalidates sessions after a password change.
+
+### Bug Fixes:
+
+- Fix nginx CVE-2026-132779 vulnerability.
+- Fixed a bug where waf.jsonFilter failed to recurse correctly.
+- Bump OpenSSL to openssl-1.1.1w-uusec.
+
+
+
+## [7.2.9](https://github.com/Safe3/uusec-waf/compare/v7.2.9...v7.2.8) (2026-11-19)
+
+### Bug Fixes:
+
+- Fix nginx CVE-2026-123634, CVE-2026-123007, CVE-2026-123633, CVE-2026-118899, CVE-2026-125283 and CVE-2026-123640 vulnerabilities.
+
+
+
+## [7.2.8](https://github.com/Safe3/uusec-waf/compare/v7.2.8...v7.2.7) (2026-11-18)
+
+### Feature Updates:
+
+- Implement signature validation for update packages‌.
+
+### Bug Fixes:
+
+- Strengthen the security of certificate application
+- Update go version to v1.27.4.
+
+
+
+## [7.2.7](https://github.com/Safe3/uusec-waf/compare/v7.2.7...v7.2.6) (2026-11-04)
+
+### Feature Updates:
+
+- SQL injection detection enhancement.
+- Add the rule for PHP2Shell.
+
+### Bug Fixes:
+
+- Fix nginx CVE-2026-15176, CVE-2026-93479, CVE-2026-97629 and CVE-2026-97205 vulnerabilities.
+- Update go version to v1.27.3.
+
+
+
+## [7.2.6](https://github.com/Safe3/uusec-waf/compare/v7.2.6...v7.2.5) (2026-10-12)
+
+### Feature Updates:
+
+- SQL injection detection enhancement.
+
+
+
 ## [7.2.5](https://github.com/Safe3/uusec-waf/compare/v7.2.5...v7.2.4) (2026-08-05)
 
 ### Bug Fixes:
 
 - Fix nginx [CVE-2026-42533](https://www.cve.org/CVERecord?id=CVE-2026-42533)  and [CVE-2026-56434](https://www.cve.org/CVERecord?id=CVE-2026-56434)  vulnerabilities.
-- The maximum number of websites allowed in the ‌Community Edition‌ has been adjusted from ‌10‌ to ‌16‌.
+- The maximum number of websites allowed in the ‌Community Edition‌ has been adjusted from 10 to 16.
 
 
 
