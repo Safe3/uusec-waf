@@ -1,3 +1,16 @@
+## [7.3.1](https://github.com/Safe3/uusec-waf/compare/v7.3.1...v7.3.0) (2026-12-14)
+
+### Feature Updates:
+
+- Added login concurrency limiting for admin console
+
+### Bug Fixes:
+- Fixed nginx security vulnerabilities CVE-2026-137663, CVE-2026-141128, CVE-2026-141132, CVE-2026-141133, and CVE-2026-141138
+- Upgraded libinjection to version 4.1.0
+- Fixed the uninitialized bypass vulnerability in the rotating image CAPTCHA and limited concurrent requests
+
+
+
 ## [7.3.0](https://github.com/Safe3/uusec-waf/compare/v7.3.0...v7.2.9) (2026-12-07)
 
 ### Feature Updates:

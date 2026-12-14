@@ -1,3 +1,17 @@
+## [7.3.1](https://github.com/Safe3/uusec-waf/compare/v7.3.1...v7.3.0) (2026-12-14)
+
+### 功能更新
+
+- 新增管理后台登录并发限制功能
+
+### 问题修复
+
+- 修复 nginx CVE-2026-137663、CVE-2026-141128、CVE-2026-141132、CVE-2026-141133和CVE-2026-141138 安全漏洞
+- 升级 libinjection 版本至v4.1.0
+- 修复旋转图片验证码未初始化绕过漏洞并限制并发请求
+
+
+
 ## [7.3.0](https://github.com/Safe3/uusec-waf/compare/v7.3.0...v7.2.9) (2026-12-07)
 
 ### 功能更新
@@ -8,7 +22,7 @@
 
 - 修复 nginx CVE-2026-132779 漏洞
 - 修复 waf.jsonFilter 函数递归失效的问题
-- 升级 openssl 版本至openssl-1.1.1w-uusec
+- 升级 openssl 版本至1.1.1w-uusec
 
 
 
