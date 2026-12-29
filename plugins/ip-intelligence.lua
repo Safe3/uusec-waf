@@ -19,26 +19,63 @@ local ipmatcher = require("resty.ipmatcher")
 local resty_lock = require("resty.lock")
 local util = require("waf.util")
 
+-- UUSEC feed: address -> threat level
+local feed_url = "https://waf.uusec.com/ip-intelligence-feed.json"
+-- NetAPI compromised IP list: IPv4 addresses that attacked its sensors in the last 48 hours, one per line,
+-- updated every hour, CC BY 4.0, https://netapi.com/compromised-ips/
+local netapi_url = "https://netapi.com/api2/netapi-compromised-ips.txt"
+-- seconds to wait after a failed download
+local retry_after = 60
+
 local _M = {
-    version = 0.1,
+    version = 0.2,
     name = "ip-intelligence"
 }
 
 local matcher, today
+local next_try = 0
+
+local function fetch(url)
+    local http_client = http.new()
+    http_client:set_timeout(10000)
+    local res, err = http_client:request_uri(url)
+    if not res or res.status ~= 200 then
+        ngx_log(ngx_err, "get ip intelligence failed: ", url, " ", err or res.status)
+        return nil
+    end
+    return res.body
+end
 
 local function init_matcher()
-    local http_client = http.new()
-    local res, err = http_client:request_uri("https://uuwaf.uusec.com/ip-intelligence-feed.json")
-    if not res then
-        ngx_log(ngx_err, "get ip intelligence failed: ", err)
-        return
+    local ips, err
+
+    local body = fetch(feed_url)
+    if body then
+        ips, err = util.jsonDecode(body)
+        if not ips then
+            ngx_log(ngx_err, "decode ip intelligence feed failed: ", err)
+        end
     end
-    res, err = util.jsonDecode(res.body)
-    if not res then
-        ngx_log(ngx_err, "decode ip intelligence feed failed: ", err)
-        return
+    ips = ips or {}
+
+    body = fetch(netapi_url)
+    if body then
+        for ip in body:gmatch("[^\r\n]+") do
+            if not ips[ip] and ip:find("^%d+%.%d+%.%d+%.%d+$") then
+                ips[ip] = "NetAPI"
+            end
+        end
     end
-    matcher = ipmatcher.new_with_value(res)
+
+    if next(ips) then
+        matcher, err = ipmatcher.new_with_value(ips)
+        if not matcher then
+            ngx_log(ngx_err, "load ip intelligence failed: ", err)
+        end
+    end
+    if not matcher then
+        next_try = ngx.time() + retry_after
+    end
 end
 
 function _M.req_post_filter(waf)
@@ -49,7 +86,7 @@ function _M.req_post_filter(waf)
         today = ngx_today()
     end
 
-    if not matcher then
+    if not matcher and ngx.time() >= next_try then
         lock, err = resty_lock:new("lock")
         if not lock then
             ngx_log(ngx_err, "create ip_threat_lock failed: ", err)
@@ -61,7 +98,7 @@ function _M.req_post_filter(waf)
             return
         end
 
-        if not matcher then
+        if not matcher and ngx.time() >= next_try then
             init_matcher()
         end
 
